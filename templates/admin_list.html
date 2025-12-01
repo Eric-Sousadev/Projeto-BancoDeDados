@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Solicitações</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Solicitações Pendentes</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="alert {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>SUS</th>
+            <th>Nascimento</th>
+            <th>Endereço</th>
+            <th>Agente</th>
+            <th>UBS</th>
+            <th>Ações</th>
+        </tr>
+
+        {% for s in solicitacoes %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.nome_completo }}</td>
+            <td>{{ s.cpf }}</td>
+            <td>{{ s.sus }}</td>
+            <td>{{ s.data_nascimento }}</td>
+            <td>{{ s.endereco }}</td>
+            <td>{{ s.agente_saude }}</td>
+            <td>{{ s.ubs }}</td>
+
+            <td>
+                <a href="{{ url_for('admin_editar', id=s.id) }}" class="btn-table">Editar</a>
+                <a href="{{ url_for('admin_deletar', id=s.id) }}" class="btn-table btn-del">Excluir</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/" class="link-voltar">Voltar</a>
+
+</div>
+
+</body>
+</html>

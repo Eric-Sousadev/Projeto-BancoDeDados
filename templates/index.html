@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>DataSaude Pentecoste</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+    <h1>DataSaude Pentecoste</h1>
+    <p class="subtitle">Escolha seu acesso</p>
+
+    <div class="button-group">
+        <a href="{{ url_for('usuario_form') }}" class="btn">Usuário</a>
+        <a href="{{ url_for('admin_home') }}" class="btn btn-alt">Administrador</a>
+    </div>
+</div>
+
+</body>
+</html>

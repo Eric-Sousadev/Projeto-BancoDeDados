@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitar Agendamento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Solicitar Agendamento</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="alert {{ category }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('enviar_solicitacao') }}" method="POST" class="form-box">
+
+        <input type="text" name="nome" placeholder="Nome completo" required>
+
+        <input type="text" name="cpf" placeholder="CPF" required>
+
+        <input type="text" name="sus" placeholder="Número do SUS" required>
+
+        <label>Data de nascimento:</label>
+        <input type="date" name="data_nasc" required>
+
+        <input type="text" name="endereco" placeholder="Endereço" required>
+
+        <input type="text" name="agente" placeholder="Agente de saúde" required>
+
+        <input type="text" name="ubs" placeholder="UBS" required>
+
+        <button class="btn" type="submit">Enviar Solicitação</button>
+    </form>
+
+    <a href="/" class="link-voltar">Voltar</a>
+
+</div>
+
+</body>
+</html>

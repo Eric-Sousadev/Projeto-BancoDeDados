@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Solicitação</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Editar Solicitação</h1>
+
+    <form action="{{ url_for('admin_atualizar', id=dado.id) }}" method="POST" class="form-box">
+
+        <input type="text" name="nome" value="{{ dado.nome_completo }}" required>
+        <input type="text" name="cpf" value="{{ dado.cpf }}" required>
+        <input type="text" name="sus" value="{{ dado.sus }}" required>
+
+        <label>Data de Nascimento:</label>
+        <input type="date" name="data_nasc" value="{{ dado.data_nascimento }}" required>
+
+        <input type="text" name="endereco" value="{{ dado.endereco }}" required>
+        <input type="text" name="agente" value="{{ dado.agente_saude }}" required>
+        <input type="text" name="ubs" value="{{ dado.ubs }}" required>
+
+        <button class="btn" type="submit">Salvar Alterações</button>
+    </form>
+
+    <a href="/admin" class="link-voltar">Cancelar</a>
+
+</div>
+
+</body>
+</html>
