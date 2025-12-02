@@ -1,12 +1,20 @@
+# db_test.py
 import mysql.connector
 
-con = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="",   # padrão do XAMPP é senha vazia
-    database="datasaude_pentecoste"
-)
-
-cursor = con.cursor()
-cursor.execute("SELECT DATABASE();")
-print("Conectado ao banco:", cursor.fetchone())
+try:
+    conn = mysql.connector.connect(
+        host="localhost",
+        user="root",
+        password="",
+        database="datasaude_pentecoste",
+        port=3306
+    )
+    print("CONECTOU COM SUCESSO!")
+    cursor = conn.cursor()
+    cursor.execute("SELECT COUNT(*) FROM agendamentos")
+    total = cursor.fetchone()[0]
+    print(f"Total de agendamentos na tabela: {total}")
+    cursor.close()
+    conn.close()
+except Exception as e:
+    print("FALHOU:", e)

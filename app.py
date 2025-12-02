@@ -37,7 +37,7 @@ def enviar_solicitacao():
     cursor = conn.cursor()
 
     query = """
-    INSERT INTO solicitacoes (nome_completo, cpf, sus, data_nascimento, endereco, agente_saude, ubs)
+    INSERT INTO solicitacoes (nome, cpf, sus, data_nascimento, endereco, agente, ubs)
     VALUES (%s, %s, %s, %s, %s, %s, %s)
     """
 
