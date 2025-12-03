@@ -1,114 +1,258 @@
 /* ============================= */
 /* VARIÁVEIS DE TEMA */
 /* ============================= */
-
 :root {
-    --bg: #f4f4f4;
-    --text: #000;
-    --header: #0077cc;
-    --card: #ffffff;
+    --bg: #f8f9fa;
+    --text: #212529;
+    --header-bg: #0077cc;
+    --card-bg: #ffffff;
     --btn-bg: #0077cc;
+    --btn-hover: #005fa3;
     --btn-text: #ffffff;
-    --border: #ccc;
+    --border: #dee2e6;
+    --danger: #dc3545;
+    --danger-hover: #c82333;
+    --success: #28a745;
+    --success-hover: #218838;
+    --warning: #ffc107;
 }
-
 [data-theme="dark"] {
-    --bg: #1a1a1a;
-    --text: #e6e6e6;
-    --header: #0a0a0a;
-    --card: #222;
+    --bg: #121212;
+    --text: #e0e0e0;
+    --header-bg: #0d47a1;
+    --card-bg: #1e1e1e;
     --btn-bg: #e6b800;
-    --btn-text: #000;
-    --border: #555;
+    --btn-hover: #cc9a00;
+    --btn-text: #000000;
+    --border: #444;
+    --danger: #cf6679;
+    --danger-hover: #bb5566;
+    --success: #66bb6a;
+    --warning: #ffb74d;
 }
 
 /* ============================= */
-/* ESTILOS GERAIS */
+/* RESET E BASE */
 /* ============================= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
 
 body {
     margin: 0;
+    padding: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
 }
 
-header {
-    background: var(--header);
+a {
+    color: var(--btn-bg);
+    text-decoration: none;
+}
+a:hover { text-decoration: underline; }
+
+/* ============================= */
+/* HEADER */
+/* ============================= */
+.site-header {
+    background: var(--header-bg);
     color: var(--btn-text);
-    padding: 15px;
-    text-align: center;
-    position: relative;
+    padding: 15px 20px;
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
 .logo {
     width: 70px;
+    height: auto;
     position: absolute;
     left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.site-title h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #ffffff !important; /* Sempre branco */
 }
 
 .header-actions {
     position: absolute;
     right: 20px;
-    top: 18px;
+    top: 50%;
+    transform: translateY(-50%);
 }
 
 #theme-toggle {
-    background: transparent;
+    background: none;
     border: none;
-    font-size: 22px;
+    font-size: 26px;
     cursor: pointer;
     color: var(--btn-text);
+    padding: 5px;
 }
 
 /* ============================= */
-/* BOTÕES E LAYOUT */
+/* LAYOUT PRINCIPAL */
 /* ============================= */
-
-.btn {
-    display: inline-block;
-    background: var(--btn-bg);
-    color: var(--btn-text);
-    padding: 12px 20px;
-    border-radius: 6px;
-    margin: 10px;
-    text-decoration: none;
+.main-content {
+    padding: 30px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 .center-box {
-    margin: 50px auto;
+    text-align: center;
+    max-width: 600px;
+    margin: 60px auto;
+}
+
+/* Centralização perfeita da página admin (tabelas) */
+.center-box.admin-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
     text-align: center;
 }
 
-.form-container {
-    width: 90%;
-    max-width: 500px;
-    background: var(--card);
-    padding: 20px;
-    margin: 40px auto;
+/* ============================= */
+/* BOTÕES */
+/* ============================= */
+.btn {
+    display: inline-block;
+    background: var(--btn-bg);
+    color: var(--btn-text) !important;
+    padding: 12px 24px;
+    border: none;
     border-radius: 8px;
-    color: var(--text);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin: 8px;
+}
+.btn:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.btn-alt { background: var(--warning); color: #000; }
+.btn-alt:hover { background: #e0a800; }
+.btn-confirm { background: var(--success); }
+.btn-confirm:hover { background: var(--success-hover); }
+.btn-del, .btn-table.btn-del {
+    background: var(--danger);
+}
+.btn-del:hover { background: var(--danger-hover); }
+.btn-table {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    margin: 2px;
 }
 
-form input, form button {
+/* ============================= */
+/* FORMULÁRIOS */
+/* ============================= */
+.form-box, .form-page {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    max-width: 520px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+}
+.form-box input,
+.form-box select,
+.form-box label {
+    display: block;
     width: 100%;
-    margin: 8px 0;
-    padding: 10px;
-}
-
-table {
-    width: 90%;
-    margin: 20px auto;
-    background: var(--card);
-    border-collapse: collapse;
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--bg);
     color: var(--text);
+    font-size: 1rem;
+}
+.form-box label {
+    font-weight: bold;
+    margin-top: 16px;
+    padding: 0;
+}
+.link-voltar {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--btn-bg);
+    font-weight: 600;
 }
 
-th, td {
-    padding: 8px;
+/* ============================= */
+/* TABELAS */
+/* ============================= */
+.table {
+    width: 100%;
+    max-width: 100%;
+    margin: 30px auto;           /* Centraliza a tabela */
+    background: var(--card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border: 1px solid var(--border);
+    border-collapse: collapse;
+}
+.table th {
+    background: var(--header-bg);
+    color: var(--btn-text);
+    padding: 14px 10px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+.table td {
+    padding: 12px 10px;
     border-bottom: 1px solid var(--border);
-    text-align: center;
+}
+.table tr:hover {
+    background: rgba(0,119,204,0.05);
+}
+[data-theme="dark"] .table tr:hover {
+    background: rgba(255,255,255,0.05);
+}
+.actions {
+    white-space: nowrap;
+}
+
+/* ============================= */
+/* ALERTAS */
+/* ============================= */
+.alert {
+    padding: 12px 20px;
+    margin: 20px auto;
+    border-radius: 8px;
+    max-width: 600px;
+    font-weight: 500;
+}
+.alert.success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.alert.error   { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.alert.info    { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+/* ============================= */
+/* RESPONSIVO */
+/* ============================= */
+@media (max-width: 768px) {
+    .site-header { flex-direction: column; padding: 15px; }
+    .logo, .header-actions { position: static; transform: none; margin: 10px 0; }
+    .table { font-size: 0.9rem; }
+    .btn-table { display: block; margin: 4px auto; width: 80%; }
+    .actions a { display: block; margin: 4px 0; }
 }
