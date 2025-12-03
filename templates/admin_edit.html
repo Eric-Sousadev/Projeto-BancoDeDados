@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <title>Editar Solicitação</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-
 </head>
 <body>
 
@@ -14,7 +13,7 @@
 
     <form action="{{ url_for('admin_atualizar', id=dado.id) }}" method="POST" class="form-box">
 
-        <input type="text" name="nome" value="{{ dado.nome_completo }}" required>
+        <input type="text" name="nome" value="{{ dado.nome }}" required>
         <input type="text" name="cpf" value="{{ dado.cpf }}" required>
         <input type="text" name="sus" value="{{ dado.sus }}" required>
 

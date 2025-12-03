@@ -1,16 +1,11 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Admin - Solicitações</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+{% extends "base.html" %}
 
-</head>
-<body>
+{% block title %}Admin - Solicitações{% endblock %}
 
-<div class="container">
+{% block content %}
 
-    <h1>Solicitações Pendentes</h1>
+<div class="center-box admin-page">
+    <h2>Solicitações Pendentes</h2>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
@@ -20,41 +15,73 @@
       {% endif %}
     {% endwith %}
 
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>CPF</th>
-            <th>SUS</th>
-            <th>Nascimento</th>
-            <th>Endereço</th>
-            <th>Agente</th>
-            <th>UBS</th>
-            <th>Ações</th>
-        </tr>
-
-        {% for s in solicitacoes %}
-        <tr>
-            <td>{{ s.id }}</td>
-            <td>{{ s.nome_completo }}</td>
-            <td>{{ s.cpf }}</td>
-            <td>{{ s.sus }}</td>
-            <td>{{ s.data_nascimento }}</td>
-            <td>{{ s.endereco }}</td>
-            <td>{{ s.agente_saude }}</td>
-            <td>{{ s.ubs }}</td>
-
-            <td>
-                <a href="{{ url_for('admin_editar', id=s.id) }}" class="btn-table">Editar</a>
-                <a href="{{ url_for('admin_deletar', id=s.id) }}" class="btn-table btn-del">Excluir</a>
-            </td>
-        </tr>
+    {% if pendentes %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th><th>Nome</th><th>CPF</th><th>SUS</th><th>Nasc.</th>
+                <th>Endereço</th><th>Agente</th><th>UBS</th><th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for s in pendentes %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.nome }}</td>
+                <td>{{ s.cpf }}</td>
+                <td>{{ s.sus }}</td>
+                <td>{{ s.data_nascimento }}</td>
+                <td>{{ s.endereco }}</td>
+                <td>{{ s.agente_saude }}</td>
+                <td>{{ s.ubs }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('admin_editar', id=s.id) }}" class="btn-table">Editar</a>
+                    <a href="{{ url_for('admin_confirmar', id=s.id) }}" class="btn-table btn-confirm">Confirmar</a>
+                    <a href="{{ url_for('admin_deletar', id=s.id) }}" class="btn-table btn-del">Excluir</a>
+                </td>
+            </tr>
         {% endfor %}
+        </tbody>
     </table>
+    {% else %}
+        <p>Nenhuma solicitação pendente no momento.</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Solicitações Confirmadas</h2>
+    {% if confirmados %}
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th><th>Nome</th><th>CPF</th><th>SUS</th><th>Nasc.</th>
+                <th>Endereço</th><th>Agente</th><th>UBS</th><th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for s in confirmados %}
+            <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.nome }}</td>
+                <td>{{ s.cpf }}</td>
+                <td>{{ s.sus }}</td>
+                <td>{{ s.data_nascimento }}</td>
+                <td>{{ s.endereco }}</td>
+                <td>{{ s.agente_saude }}</td>
+                <td>{{ s.ubs }}</td>
+                <td class="actions">
+                    <a href="{{ url_for('admin_editar', id=s.id) }}" class="btn-table">Editar</a>
+                    <a href="{{ url_for('admin_deletar', id=s.id) }}" class="btn-table btn-del">Excluir</a>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>Sem solicitações confirmadas.</p>
+    {% endif %}
 
     <a href="/" class="link-voltar">Voltar</a>
 
 </div>
-
-</body>
-</html>
+{% endblock %}

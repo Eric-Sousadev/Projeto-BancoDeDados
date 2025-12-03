@@ -1,16 +1,11 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <title>Solicitar Agendamento</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+{% extends "base.html" %}
 
-</head>
-<body>
+{% block title %}Solicitar Agendamento{% endblock %}
 
-<div class="container">
+{% block content %}
 
-    <h1>Solicitar Agendamento</h1>
+<div class="center-box form-page">
+    <h2>Solicitar Agendamento</h2>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% if messages %}
@@ -21,21 +16,28 @@
     {% endwith %}
 
     <form action="{{ url_for('enviar_solicitacao') }}" method="POST" class="form-box">
-
         <input type="text" name="nome" placeholder="Nome completo" required>
-
         <input type="text" name="cpf" placeholder="CPF" required>
-
         <input type="text" name="sus" placeholder="Número do SUS" required>
 
         <label>Data de nascimento:</label>
         <input type="date" name="data_nasc" required>
 
-        <input type="text" name="endereco" placeholder="Endereço" required>
+        <input type="text" name="endereco" placeholder="Endereço completo" required>
 
-        <input type="text" name="agente" placeholder="Agente de saúde" required>
+        <label>Agente de Saúde</label>
+        <select name="agente" required>
+            {% for a in agentes %}
+            <option value="{{ a }}">{{ a }}</option>
+            {% endfor %}
+        </select>
 
-        <input type="text" name="ubs" placeholder="UBS" required>
+        <label>UBS</label>
+        <select name="ubs" required>
+            {% for u in ubs_list %}
+            <option value="{{ u }}">{{ u }}</option>
+            {% endfor %}
+        </select>
 
         <button class="btn" type="submit">Enviar Solicitação</button>
     </form>
@@ -43,6 +45,5 @@
     <a href="/" class="link-voltar">Voltar</a>
 
 </div>
+{% endblock %}
 
-</body>
-</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <title>{% block title %}DataSaude Pentecoste{% endblock %}</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+</head>
+
+<body>
+    <header class="site-header">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="logo" class="logo">
+
+        <div class="site-title">
+            <h1>DataSaude Pentecoste</h1>
+            
+        </div>
+
+        <div class="header-actions">
+            <button id="theme-toggle" title="Alternar tema">🌓</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- JS do tema -->
+    <script src="{{ url_for('static', filename='theme.js') }}"></script>
+</body>
+</html>
